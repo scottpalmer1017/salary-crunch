@@ -1,204 +1,290 @@
-/* Salary Crunch — Version 1
-   Intentionally dated (approx. 2005–2010) classroom demo look.
-   Do not modernize until the live improvement session. */
+/*
+  Salary Crunch — Version 1
+  Closely mirrors ESPN's salary_v5.css layout & era (ca. 2008–2010).
+  Recreated styles — not a copy of ESPN source files.
+*/
 
 body {
+  background: #444446;
+  background-image:
+    linear-gradient(90deg, #2e2e30 0, #2e2e30 240px, transparent 240px),
+    linear-gradient(#444446, #3a3a3c);
+  color: #fff;
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: x-small;
+  line-height: 1.5em;
   margin: 0;
-  padding: 16px;
-  background: #c8c8c8;
-  color: #000000;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 13px;
-  line-height: 1.4;
-}
-
-#page {
-  width: 720px;
-  margin: 0 auto;
-  background: #ffffff;
-  border: 1px solid #666666;
-}
-
-#header-bar {
-  background: #1a3a6b;
-  color: #ffffff;
-  padding: 8px 12px;
-  border-bottom: 2px solid #0d2240;
-}
-
-#site-title {
-  font-weight: bold;
-  font-size: 16px;
-  margin-right: 10px;
-}
-
-#site-tag {
-  font-size: 11px;
-  color: #c8d6ea;
-}
-
-#layout {
-  width: 100%;
-}
-
-#sidebar {
-  width: 180px;
-  background: #e8e8e8;
-  border-right: 1px solid #999999;
-  padding: 12px;
-}
-
-.photo-placeholder {
-  width: 150px;
-  height: 180px;
-  background: #b0b8c4;
-  border: 1px solid #666666;
-  text-align: center;
-}
-
-.jersey-num {
-  padding-top: 55px;
-  font-size: 48px;
-  font-weight: bold;
-  color: #1a3a6b;
-  font-family: "Times New Roman", Times, serif;
-}
-
-.photo-caption {
-  margin-top: 20px;
-  font-size: 12px;
-  font-weight: bold;
-  color: #222222;
-}
-
-.sidebar-note {
-  margin: 10px 0 0;
-  font-size: 11px;
-  color: #333333;
-}
-
-#main {
-  padding: 14px 18px 20px;
-  background: #ffffff;
-}
-
-h1 {
-  margin: 0 0 10px;
-  font-size: 20px;
-  font-family: "Times New Roman", Times, serif;
-  color: #1a3a6b;
-  border-bottom: 1px solid #cccccc;
-  padding-bottom: 6px;
-}
-
-h2 {
-  margin: 0 0 8px;
-  font-size: 15px;
-  color: #1a3a6b;
-}
-
-.intro {
-  margin: 0 0 14px;
-}
-
-#form-box {
-  background: #f0f0f0;
-  border: 1px solid #999999;
-  padding: 10px 12px;
-  margin-bottom: 16px;
-}
-
-.prompt {
-  margin: 0 0 8px;
-}
-
-.form-row {
-  margin: 0;
-}
-
-.form-row label {
-  font-weight: bold;
-  margin-right: 2px;
-}
-
-#salary-input {
-  width: 120px;
-  font-size: 13px;
-  font-family: Arial, Helvetica, sans-serif;
-  padding: 2px 4px;
-  border: 1px solid #666666;
-  background: #ffffff;
-}
-
-#submit-btn {
-  font-size: 13px;
-  font-family: Arial, Helvetica, sans-serif;
-  padding: 1px 10px;
-  margin-left: 6px;
-  border: 1px solid #666666;
-  background: #dddddd;
-  cursor: pointer;
-}
-
-#result {
-  border: 1px solid #999999;
-  background: #f7f7f7;
-  padding: 10px 12px;
-}
-
-#result-table {
-  width: 100%;
-  border-collapse: collapse;
-  border: 1px solid #666666;
-  background: #ffffff;
-  margin: 8px 0;
-  font-size: 13px;
-}
-
-#result-table th {
+  padding: 0 0 40px 23px;
   text-align: left;
-  background: #dce4f0;
-  width: 55%;
+  min-height: 100vh;
+}
+
+form,
+button {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+a:link {
+  color: #000;
+}
+a:visited {
+  color: #666;
+}
+a:link:hover,
+a:visited:hover {
+  color: #f00;
+}
+
+.clear {
+  clear: both;
+}
+
+img {
+  border: 0;
+}
+
+.links-rt {
+  position: absolute;
+  top: 24px;
+  left: 450px;
+  width: 300px;
+  color: #959595;
+  text-align: right;
+  font-size: 10px;
+  z-index: 2;
+}
+
+.links-rt a:link,
+.links-rt a:visited {
+  color: #959595;
+  text-decoration: none;
+}
+
+.links-rt a:link:hover,
+.links-rt a:visited:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.player-cont {
+  width: 259px;
+  height: 332px;
+  float: left;
+  margin-top: 10px;
+}
+
+.player-cont img {
+  display: block;
+  width: 259px;
+  height: 332px;
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+.text-cont {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 18px;
+  float: left;
+  width: 492px;
+  height: 332px;
+}
+
+.text-pos {
+  position: relative;
+  top: 167px;
+  left: 8px;
+  width: 450px;
+}
+
+.text-pos h1 {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 18px;
+  font-weight: normal;
+  margin: 0;
+  padding: 7px 0 6px 0;
+  color: #fff;
+}
+
+.text-pos h1 strong {
+  font-size: 20px;
+  color: #fff;
   font-weight: bold;
 }
 
-#result-table th,
-#result-table td {
-  border: 1px solid #999999;
+.sub-text {
+  color: #ccc;
+  margin: 15px 0 0 0;
 }
 
-#result-time {
-  font-weight: bold;
-}
-
-.disclaimer {
-  margin: 8px 0 6px;
+.sub-text .field input {
+  float: left;
   font-size: 11px;
-  color: #555555;
-  font-style: italic;
+  padding: 0 4px;
+  margin: 0;
+  border: solid 1px #bababa;
+  width: 200px;
+  height: 22px;
+  background: #fff;
+  color: #000;
+  box-sizing: border-box;
+}
+
+.sub-text button,
+#submit-btn {
+  margin: 0 0 0 6px;
+  padding: 0;
+  border: 1px solid #313131;
+  width: 120px;
+  height: 22px;
+  background: #bd6318;
+  background-image: linear-gradient(#e08a3a, #bd6318 40%, #8f4510);
+  text-align: center;
+  color: #3b1a00;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+  float: left;
+}
+
+.sub-text table {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  font-weight: normal;
+  font-size: 14px;
+  color: #fff;
+  line-height: 21px;
+  border-collapse: collapse;
+}
+
+.result {
+  font-size: 140%;
+  color: #ff7436;
+}
+
+.year {
+  margin: 5px 0 0 0;
+  font-size: 12px;
+  line-height: 14px;
+  color: #ffdd95;
 }
 
 .try-again {
-  margin: 0;
+  margin-top: 12px;
+  font-size: 11px;
+  color: #aaa;
+}
+
+.try-again a {
+  color: #ffdd95;
+  text-decoration: underline;
+}
+
+.error-msg {
+  margin-top: 10px;
+  color: #ff8a8a;
   font-size: 12px;
 }
 
-#error {
-  border: 1px solid #990000;
-  background: #ffeeee;
-  padding: 8px 10px;
-  margin-top: 4px;
-  color: #660000;
+.carosel-cont {
+  color: black;
+  float: left;
+  margin-top: 8px;
+  background: #c8c8c8;
+  padding: 4px 0 6px;
+  width: 520px;
 }
 
-#error p {
+.carosel-cont ul {
+  list-style-type: none;
   margin: 0;
+  padding: 0;
 }
 
-#footer {
-  border-top: 1px solid #999999;
-  background: #e8e8e8;
-  padding: 8px 12px;
+.carosel-cont ul li {
+  list-style-type: none;
+  margin: 0 2px;
+  padding: 4px 0 0;
+  float: left;
+}
+
+.carosel-cont ul li.arrow-lt,
+.carosel-cont ul li.arrow-rt {
+  width: 23px;
+  margin: 0;
+  padding: 28px 0 0;
+}
+
+.arrow-btn {
+  display: block;
+  width: 18px;
+  height: 22px;
+  background: #bd6318;
+  color: #3b1a00;
+  font-weight: bold;
+  font-size: 12px;
+  text-align: center;
+  line-height: 22px;
+  border: 1px solid #313131;
+  cursor: default;
+}
+
+.thumb-strip {
+  width: 432px;
+  height: 80px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.thumb {
+  display: inline-block;
+  vertical-align: top;
+  margin: 0 3px 0 2px;
+  padding: 4px 0 0;
+  text-align: center;
+  width: 81px;
+}
+
+.thumb img {
+  width: 80px;
+  height: 80px;
+  display: block;
+  background: #999;
+}
+
+.thumb p {
+  margin: 0;
+  padding: 2px 0 0;
   font-size: 10px;
-  color: #555555;
+  line-height: 12px;
+  text-align: center;
+  color: #000;
+  width: 81px;
+  white-space: normal;
+}
+
+.thumb a {
+  text-decoration: none;
+  color: #000;
+  cursor: default;
+}
+
+.columnist-cont {
+  position: relative;
+  left: 0;
+  clear: both;
+  width: 520px;
+  font-size: 11px;
+  line-height: 16px;
+  color: #bbb;
+  margin-top: 16px;
+}
+
+.columnist-cont p {
+  padding: 0;
+  margin: 0;
 }

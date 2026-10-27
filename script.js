@@ -1,167 +1,204 @@
 /**
  * Salary Crunch — Version 1
- * Compares a visitor's annual salary to CC Sabathia's $23,000,000 annual salary
- * using even accumulation over a 365-day year.
+ * Behavior matched to ESPN's CC Sabathia Salary Crunch page:
+ *   - Scale 2008 season stats by (yourSalary / $23,000,000)
+ *   - Show "years you need to work" = athleteAnnual / yourSalary
+ *
+ * Verified against live results for $50,000:
+ *   .55 Strikeouts, .08 Games, .04 Wins, .55 Innings Pitched, 460 years
  */
 
 (function () {
-  var ATHLETE_NAME = "CC Sabathia";
-  var ATHLETE_ANNUAL = 23000000;
-  var DAYS_PER_YEAR = 365;
-  var SECONDS_PER_DAY = 24 * 60 * 60;
-  var SECONDS_PER_YEAR = DAYS_PER_YEAR * SECONDS_PER_DAY;
+  var ATHLETE = "CC Sabathia";
+  var CONTRACT = 161000000;
+  var ANNUAL = 23000000;
 
-  var form = document.getElementById("salary-form");
-  var input = document.getElementById("salary-input");
-  var resultBox = document.getElementById("result");
-  var errorBox = document.getElementById("error");
-  var errorMessage = document.getElementById("error-message");
-  var resultSummary = document.getElementById("result-summary");
-  var resultSalary = document.getElementById("result-salary");
-  var resultTime = document.getElementById("result-time");
+  // 2008 combined season (CLE + MIL) — used by the original page's '08 breakdown
+  var STATS_2008 = {
+    strikeouts: 251,
+    games: 35,
+    wins: 17,
+    innings: 253
+  };
+
+  var THUMBS = [
+    { name: "Albert Pujols", img: "images/thumb_pujols.png" },
+    { name: "Tom Brady", img: "images/thumb_brady.png" },
+    { name: "Derek Jeter", img: "images/thumb_jeter.png" },
+    { name: "LeBron James", img: "images/thumb_lebron.png" },
+    { name: "Dwyane Wade", img: "images/thumb_wade.png" },
+    { name: "Peyton Manning", img: "images/thumb_manning.png" },
+    { name: "Kevin Durant", img: "images/thumb_durant.png" },
+    { name: "Mariano Rivera", img: "images/thumb_rivera.png" }
+  ];
+
+  var panel = document.getElementById("panel");
+  var thumbStrip = document.getElementById("thumb-strip");
+
+  function formatMoney(n) {
+    var whole = Math.round(n);
+    return "$" + String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
+  function formatStat(value) {
+    // ESPN shows two decimals with a leading dot when < 1 (e.g. ".55")
+    var rounded = Math.round(value * 100) / 100;
+    var s = rounded.toFixed(2);
+    if (rounded < 1 && rounded >= 0) {
+      s = s.replace(/^0/, "");
+    }
+    return s;
+  }
 
   function parseSalary(raw) {
     if (raw == null) {
       return { ok: false, reason: "Please enter your annual salary." };
     }
-
     var cleaned = String(raw).replace(/[$,\s]/g, "");
-
     if (cleaned === "") {
       return { ok: false, reason: "Please enter your annual salary." };
     }
-
     if (!/^\d+(\.\d+)?$/.test(cleaned)) {
-      return {
-        ok: false,
-        reason: "Please enter a valid number (for example: 50000 or 50,000).",
-      };
+      return { ok: false, reason: "Please enter a valid number (for example: 50000)." };
     }
-
     var value = Number(cleaned);
-
-    if (!isFinite(value)) {
-      return { ok: false, reason: "Please enter a valid number." };
+    if (!isFinite(value) || value < 0) {
+      return { ok: false, reason: "Please enter a valid salary amount." };
     }
-
-    if (value < 0) {
-      return { ok: false, reason: "Salary cannot be negative." };
-    }
-
     return { ok: true, value: value };
   }
 
-  function formatMoney(amount) {
-    var parts = amount.toFixed(2).split(".");
-    var whole = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-    if (parts[1] === "00") {
-      return "$" + whole;
-    }
-    return "$" + whole + "." + parts[1];
+  function showIntro(errorText) {
+    var errorHtml = errorText
+      ? '<div class="error-msg">' + errorText + "</div>"
+      : "";
+
+    panel.innerHTML =
+      "<h1>" +
+      ATHLETE +
+      " agreed to a $161 million deal with the Yankees. We broke down his '08 stats to translate his annual salary ($23 million).</h1>" +
+      '<div class="sub-text">' +
+      "To find out how long it takes " +
+      ATHLETE +
+      " to earn your wages, <br><strong>enter your annual salary here:</strong>" +
+      "<br>" +
+      '<form id="salary-form">' +
+      '<span class="field"><input type="text" id="salary-input" name="salary" size="20" autocomplete="off"></span>' +
+      '<button type="submit" id="submit-btn">Submit</button>' +
+      '<div class="clear"></div>' +
+      "</form>" +
+      errorHtml +
+      "</div>";
+
+    document.getElementById("salary-form").addEventListener("submit", onSubmit);
+    document.getElementById("salary-input").focus();
   }
 
-  /**
-   * Seconds required for ATHLETE_ANNUAL to accumulate `userSalary`
-   * at a constant rate over SECONDS_PER_YEAR.
-   */
-  function secondsToEarn(userSalary) {
-    return (userSalary / ATHLETE_ANNUAL) * SECONDS_PER_YEAR;
+  function showResults(salary) {
+    var fraction = salary / ANNUAL;
+    var so = formatStat(STATS_2008.strikeouts * fraction);
+    var g = formatStat(STATS_2008.games * fraction);
+    var w = formatStat(STATS_2008.wins * fraction);
+    var ip = formatStat(STATS_2008.innings * fraction);
+
+    var years;
+    if (salary === 0) {
+      years = "∞";
+    } else {
+      years = String(Math.round(ANNUAL / salary));
+    }
+
+    var yearLine =
+      salary === 0
+        ? "Enter a salary greater than zero to compare how many years you would need to match " +
+          ATHLETE +
+          "'s annual salary."
+        : "You will need to work " +
+          years +
+          " years in order to make " +
+          ATHLETE +
+          "'s annual salary.";
+
+    panel.innerHTML =
+      "<h1><strong>" +
+      ATHLETE +
+      " will make " +
+      formatMoney(salary) +
+      " after the following...</strong></h1>" +
+      '<div class="sub-text">' +
+      '<table cellpadding="0" cellspacing="0">' +
+      '<tr valign="top">' +
+      '<td width="150"><span class="result">' +
+      so +
+      "</span> Strikeouts</td>" +
+      '<td width="150"><span class="result">' +
+      g +
+      "</span> Games </td>" +
+      "</tr>" +
+      '<tr valign="top">' +
+      '<td width="150"><span class="result">' +
+      w +
+      "</span> Wins</td>" +
+      '<td width="150"><span class="result">' +
+      ip +
+      "</span> Innings Pitched </td>" +
+      "</tr>" +
+      "</table>" +
+      '<div class="year">' +
+      yearLine +
+      "</div>" +
+      '<div class="try-again"><a href="#" id="again">Enter another salary</a></div>' +
+      "</div>";
+
+    document.getElementById("again").addEventListener("click", function (e) {
+      e.preventDefault();
+      showIntro();
+    });
   }
 
-  function formatDuration(totalSeconds) {
-    if (totalSeconds === 0) {
-      return "0 seconds";
-    }
-
-    var secondsLeft = totalSeconds;
-
-    var days = Math.floor(secondsLeft / SECONDS_PER_DAY);
-    secondsLeft -= days * SECONDS_PER_DAY;
-
-    var hours = Math.floor(secondsLeft / 3600);
-    secondsLeft -= hours * 3600;
-
-    var minutes = Math.floor(secondsLeft / 60);
-    var seconds = Math.round(secondsLeft - minutes * 60);
-
-    // Handle rounding that pushes seconds to 60
-    if (seconds === 60) {
-      seconds = 0;
-      minutes += 1;
-    }
-    if (minutes === 60) {
-      minutes = 0;
-      hours += 1;
-    }
-    if (hours === 24) {
-      hours = 0;
-      days += 1;
-    }
-
-    var parts = [];
-    if (days > 0) {
-      parts.push(days + (days === 1 ? " day" : " days"));
-    }
-    if (hours > 0) {
-      parts.push(hours + (hours === 1 ? " hour" : " hours"));
-    }
-    if (minutes > 0) {
-      parts.push(minutes + (minutes === 1 ? " minute" : " minutes"));
-    }
-    // Show seconds when the total is under a day, or when nothing else remains
-    if (seconds > 0 && (days === 0 || parts.length === 0)) {
-      parts.push(seconds + (seconds === 1 ? " second" : " seconds"));
-    }
-
-    if (parts.length === 0) {
-      return "less than 1 second";
-    }
-
-    if (parts.length === 1) {
-      return parts[0];
-    }
-
-    if (parts.length === 2) {
-      return parts[0] + " and " + parts[1];
-    }
-
-    return parts.slice(0, -1).join(", ") + ", and " + parts[parts.length - 1];
-  }
-
-  function showError(message) {
-    resultBox.hidden = true;
-    errorBox.hidden = false;
-    errorMessage.textContent = message;
-  }
-
-  function showResult(userSalary) {
-    var secs = secondsToEarn(userSalary);
-    var duration = formatDuration(secs);
-
-    errorBox.hidden = true;
-    resultBox.hidden = false;
-
-    resultSalary.textContent = formatMoney(userSalary);
-    resultTime.textContent = duration;
-    resultSummary.textContent =
-      ATHLETE_NAME +
-      " would earn your annual salary of " +
-      formatMoney(userSalary) +
-      " in " +
-      duration +
-      ".";
-  }
-
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-
+  function onSubmit(e) {
+    e.preventDefault();
+    var input = document.getElementById("salary-input");
     var parsed = parseSalary(input.value);
-
     if (!parsed.ok) {
-      showError(parsed.reason);
+      showIntro(parsed.reason);
       return;
     }
+    showResults(parsed.value);
+  }
 
-    showResult(parsed.value);
+  function buildCarousel() {
+    var html = "";
+    for (var i = 0; i < THUMBS.length; i++) {
+      var t = THUMBS[i];
+      html +=
+        '<span class="thumb">' +
+        '<a href="#" title="Other athletes coming in a later version">' +
+        '<img src="' +
+        t.img +
+        '" width="80" height="80" alt="' +
+        t.name +
+        '">' +
+        "<p>" +
+        t.name +
+        "</p>" +
+        "</a></span>";
+    }
+    thumbStrip.innerHTML = html;
+
+    thumbStrip.addEventListener("click", function (e) {
+      var link = e.target.closest("a");
+      if (link) e.preventDefault();
+    });
+  }
+
+  document.getElementById("send-friend").addEventListener("click", function (e) {
+    e.preventDefault();
   });
+  document.getElementById("close-window").addEventListener("click", function (e) {
+    e.preventDefault();
+  });
+
+  buildCarousel();
+  showIntro();
 })();

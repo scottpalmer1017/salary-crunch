@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="259" height="332" viewBox="0 0 259 332">
+  <defs>
+    <linearGradient id="j" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d8dce2"/>
+      <stop offset="100%" stop-color="#9aa3ad"/>
+    </linearGradient>
+    <linearGradient id="p" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c4a88a"/>
+      <stop offset="100%" stop-color="#a88868"/>
+    </linearGradient>
+  </defs>
+  <!-- shadow -->
+  <ellipse cx="130" cy="318" rx="48" ry="8" fill="#000" opacity=".35"/>
+  <!-- back leg -->
+  <path d="M118 210 L108 292 L128 292 L138 210 Z" fill="#2a2f38"/>
+  <!-- front leg -->
+  <path d="M138 208 L148 298 L172 296 L155 208 Z" fill="#1f242c"/>
+  <!-- shoes -->
+  <ellipse cx="118" cy="298" rx="22" ry="8" fill="#111"/>
+  <ellipse cx="160" cy="300" rx="24" ry="8" fill="#0a0a0a"/>
+  <!-- torso -->
+  <path d="M96 118 C96 108 108 100 130 100 C152 100 164 108 164 118 L172 210 L90 210 Z" fill="url(#j)"/>
+  <!-- pinstripe hint -->
+  <path d="M110 118 L112 208 M122 118 L124 208 M134 118 L136 208 M146 118 L148 208" stroke="#7a8490" stroke-width="1.2" opacity=".5"/>
+  <!-- NY-ish block -->
+  <rect x="118" y="140" width="24" height="32" rx="2" fill="#1a2a55"/>
+  <text x="130" y="162" text-anchor="middle" fill="#d8dde8" font-family="Arial Black, Arial, sans-serif" font-size="14" font-weight="700">52</text>
+  <!-- glove arm -->
+  <path d="M96 130 C70 145 62 175 78 195 C90 175 95 155 100 140 Z" fill="url(#j)"/>
+  <ellipse cx="74" cy="198" rx="16" ry="12" fill="#3a3a3a"/>
+  <!-- throwing arm -->
+  <path d="M164 125 C190 95 220 88 232 108 C210 118 190 140 172 155 Z" fill="url(#j)"/>
+  <ellipse cx="234" cy="108" rx="12" ry="10" fill="url(#p)"/>
+  <!-- neck / head -->
+  <rect x="118" y="88" width="24" height="18" fill="url(#p)"/>
+  <ellipse cx="130" cy="72" rx="28" ry="32" fill="url(#p)"/>
+  <!-- cap -->
+  <path d="M100 62 C105 38 155 38 160 62 L160 70 L100 70 Z" fill="#1a2a55"/>
+  <ellipse cx="130" cy="58" rx="30" ry="14" fill="#152448"/>
+  <path d="M158 64 L198 70 L196 78 L158 72 Z" fill="#0f1a35"/>
+  <text x="130" y="64" text-anchor="middle" fill="#eee" font-family="Arial, sans-serif" font-size="11" font-weight="700">NY</text>
+</svg>
