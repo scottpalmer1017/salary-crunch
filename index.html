@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Salary Crunch — CC Sabathia</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="page">
+    <div id="header-bar">
+      <span id="site-title">Salary Crunch</span>
+      <span id="site-tag">Athlete Salary Calculator</span>
+    </div>
+
+    <table id="layout" cellpadding="0" cellspacing="0" border="0">
+      <tr>
+        <td id="sidebar" valign="top">
+          <div id="athlete-photo">
+            <!-- Simple placeholder graphic — not an ESPN asset -->
+            <div class="photo-placeholder">
+              <div class="jersey-num">52</div>
+              <div class="photo-caption">CC Sabathia</div>
+            </div>
+          </div>
+          <p class="sidebar-note">New York Yankees<br />Pitcher</p>
+        </td>
+        <td id="main" valign="top">
+          <h1>CC Sabathia</h1>
+
+          <p class="intro">
+            CC Sabathia agreed to a <strong>$161 million</strong> deal with the Yankees.
+            We are using his reported annual salary of <strong>$23 million</strong>
+            for this comparison.
+          </p>
+
+          <div id="form-box">
+            <form id="salary-form" action="#" method="get">
+              <p class="prompt">
+                To find out how long it takes CC Sabathia to earn your wages,
+                enter your annual salary here:
+              </p>
+              <p class="form-row">
+                <label for="salary-input">$</label>
+                <input type="text" id="salary-input" name="salary" size="14" maxlength="12" />
+                <input type="submit" id="submit-btn" value="Submit" />
+              </p>
+            </form>
+          </div>
+
+          <div id="result" hidden>
+            <h2>Results</h2>
+            <p id="result-summary"></p>
+            <table id="result-table" cellpadding="6" cellspacing="0" border="1">
+              <tr>
+                <th>Your annual salary</th>
+                <td id="result-salary"></td>
+              </tr>
+              <tr>
+                <th>CC Sabathia&rsquo;s annual salary</th>
+                <td>$23,000,000</td>
+              </tr>
+              <tr>
+                <th>Time for CC to earn your salary</th>
+                <td id="result-time"></td>
+              </tr>
+            </table>
+            <p class="disclaimer">
+              Simplified mathematical comparison assuming earnings accumulate evenly
+              over a 365-day year. Not actual real-time earnings.
+            </p>
+            <p class="try-again">
+              Enter another salary above and click <strong>Submit</strong> to recalculate.
+            </p>
+          </div>
+
+          <div id="error" hidden>
+            <p id="error-message"></p>
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    <div id="footer">
+      Classroom demonstration &middot; Version 1 &middot; Inspired by ESPN&rsquo;s Salary Crunch concept
+      (original styling and placeholder graphics; not affiliated with ESPN)
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

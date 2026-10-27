@@ -1,0 +1,204 @@
+/* Salary Crunch — Version 1
+   Intentionally dated (approx. 2005–2010) classroom demo look.
+   Do not modernize until the live improvement session. */
+
+body {
+  margin: 0;
+  padding: 16px;
+  background: #c8c8c8;
+  color: #000000;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+#page {
+  width: 720px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #666666;
+}
+
+#header-bar {
+  background: #1a3a6b;
+  color: #ffffff;
+  padding: 8px 12px;
+  border-bottom: 2px solid #0d2240;
+}
+
+#site-title {
+  font-weight: bold;
+  font-size: 16px;
+  margin-right: 10px;
+}
+
+#site-tag {
+  font-size: 11px;
+  color: #c8d6ea;
+}
+
+#layout {
+  width: 100%;
+}
+
+#sidebar {
+  width: 180px;
+  background: #e8e8e8;
+  border-right: 1px solid #999999;
+  padding: 12px;
+}
+
+.photo-placeholder {
+  width: 150px;
+  height: 180px;
+  background: #b0b8c4;
+  border: 1px solid #666666;
+  text-align: center;
+}
+
+.jersey-num {
+  padding-top: 55px;
+  font-size: 48px;
+  font-weight: bold;
+  color: #1a3a6b;
+  font-family: "Times New Roman", Times, serif;
+}
+
+.photo-caption {
+  margin-top: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #222222;
+}
+
+.sidebar-note {
+  margin: 10px 0 0;
+  font-size: 11px;
+  color: #333333;
+}
+
+#main {
+  padding: 14px 18px 20px;
+  background: #ffffff;
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  font-family: "Times New Roman", Times, serif;
+  color: #1a3a6b;
+  border-bottom: 1px solid #cccccc;
+  padding-bottom: 6px;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: #1a3a6b;
+}
+
+.intro {
+  margin: 0 0 14px;
+}
+
+#form-box {
+  background: #f0f0f0;
+  border: 1px solid #999999;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+}
+
+.prompt {
+  margin: 0 0 8px;
+}
+
+.form-row {
+  margin: 0;
+}
+
+.form-row label {
+  font-weight: bold;
+  margin-right: 2px;
+}
+
+#salary-input {
+  width: 120px;
+  font-size: 13px;
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 2px 4px;
+  border: 1px solid #666666;
+  background: #ffffff;
+}
+
+#submit-btn {
+  font-size: 13px;
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 1px 10px;
+  margin-left: 6px;
+  border: 1px solid #666666;
+  background: #dddddd;
+  cursor: pointer;
+}
+
+#result {
+  border: 1px solid #999999;
+  background: #f7f7f7;
+  padding: 10px 12px;
+}
+
+#result-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #666666;
+  background: #ffffff;
+  margin: 8px 0;
+  font-size: 13px;
+}
+
+#result-table th {
+  text-align: left;
+  background: #dce4f0;
+  width: 55%;
+  font-weight: bold;
+}
+
+#result-table th,
+#result-table td {
+  border: 1px solid #999999;
+}
+
+#result-time {
+  font-weight: bold;
+}
+
+.disclaimer {
+  margin: 8px 0 6px;
+  font-size: 11px;
+  color: #555555;
+  font-style: italic;
+}
+
+.try-again {
+  margin: 0;
+  font-size: 12px;
+}
+
+#error {
+  border: 1px solid #990000;
+  background: #ffeeee;
+  padding: 8px 10px;
+  margin-top: 4px;
+  color: #660000;
+}
+
+#error p {
+  margin: 0;
+}
+
+#footer {
+  border-top: 1px solid #999999;
+  background: #e8e8e8;
+  padding: 8px 12px;
+  font-size: 10px;
+  color: #555555;
+}
