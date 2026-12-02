@@ -79,8 +79,8 @@ img {
   display: block;
   width: 259px;
   height: 332px;
-  object-fit: cover;
-  object-position: center top;
+  object-fit: contain;
+  object-position: bottom center;
 }
 
 .text-cont {
