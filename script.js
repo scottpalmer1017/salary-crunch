@@ -1,63 +1,47 @@
 /**
  * Salary Crunch — Version 1
- * Behavior matched to ESPN's CC Sabathia Salary Crunch page:
- *   - Scale 2008 season stats by (yourSalary / $23,000,000)
- *   - Show "years you need to work" = athleteAnnual / yourSalary
- *
- * Verified against live results for $50,000:
- *   .55 Strikeouts, .08 Games, .04 Wins, .55 Innings Pitched, 460 years
+ * Multi-athlete recreation matched to ESPN's Salary Crunch athlete list.
+ * Photos for carousel athletes load from ESPN's public image URLs (same as the reference page).
+ * Sabathia hero uses a local copy of ESPN's cutout so the face always shows.
  */
 
 (function () {
-  var ATHLETE = "CC Sabathia";
-  var CONTRACT = 161000000;
-  var ANNUAL = 23000000;
-
-  // 2008 combined season (CLE + MIL) — used by the original page's '08 breakdown
-  var STATS_2008 = {
-    strikeouts: 251,
-    games: 35,
-    wins: 17,
-    innings: 253
-  };
-
-  var THUMBS = [
-    { name: "Albert Pujols", img: "images/thumb_pujols.jpg" },
-    { name: "Tom Brady", img: "images/thumb_brady.jpg" },
-    { name: "Derek Jeter", img: "images/thumb_jeter.jpg" },
-    { name: "LeBron James", img: "images/thumb_lebron.jpg" },
-    { name: "Dwyane Wade", img: "images/thumb_wade.jpg" },
-    { name: "Peyton Manning", img: "images/thumb_manning.jpg" },
-    { name: "Kevin Durant", img: "images/thumb_durant.jpg" },
-    { name: "Mariano Rivera", img: "images/thumb_rivera.jpg" }
-  ];
-
+  var athletes = window.ATHLETES || [];
+  var currentId = "3708887";
   var panel = document.getElementById("panel");
-  var thumbStrip = document.getElementById("thumb-strip");
+  var photo = document.getElementById("player-photo");
+  var strip = document.getElementById("thumb-strip");
+  var viewport = document.getElementById("thumb-viewport");
+
+  function findAthlete(id) {
+    for (var i = 0; i < athletes.length; i++) {
+      if (athletes[i].id === id) return athletes[i];
+    }
+    return athletes[0];
+  }
 
   function formatMoney(n) {
-    var whole = Math.round(n);
+    var whole = Math.round(Number(n));
     return "$" + String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   }
 
   function formatStat(value) {
-    // ESPN shows two decimals with a leading dot when < 1 (e.g. ".55")
     var rounded = Math.round(value * 100) / 100;
     var s = rounded.toFixed(2);
-    if (rounded < 1 && rounded >= 0) {
-      s = s.replace(/^0/, "");
-    }
+    if (rounded < 1 && rounded >= 0) s = s.replace(/^0/, "");
     return s;
   }
 
+  function formatYears(years) {
+    if (!isFinite(years)) return "∞";
+    if (Math.abs(years - Math.round(years)) < 0.005) return String(Math.round(years));
+    return String(Math.round(years * 100) / 100);
+  }
+
   function parseSalary(raw) {
-    if (raw == null) {
-      return { ok: false, reason: "Please enter your annual salary." };
-    }
+    if (raw == null) return { ok: false, reason: "Please enter your annual salary." };
     var cleaned = String(raw).replace(/[$,\s]/g, "");
-    if (cleaned === "") {
-      return { ok: false, reason: "Please enter your annual salary." };
-    }
+    if (cleaned === "") return { ok: false, reason: "Please enter your annual salary." };
     if (!/^\d+(\.\d+)?$/.test(cleaned)) {
       return { ok: false, reason: "Please enter a valid number (for example: 50000)." };
     }
@@ -68,18 +52,21 @@
     return { ok: true, value: value };
   }
 
+  function possessive(name) {
+    return /s$/i.test(name) ? name + "'" : name + "'s";
+  }
+
   function showIntro(errorText) {
-    var errorHtml = errorText
-      ? '<div class="error-msg">' + errorText + "</div>"
-      : "";
+    var a = findAthlete(currentId);
+    var errorHtml = errorText ? '<div class="error-msg">' + errorText + "</div>" : "";
 
     panel.innerHTML =
       "<h1>" +
-      ATHLETE +
-      " agreed to a $161 million deal with the Yankees. We broke down his '08 stats to translate his annual salary ($23 million).</h1>" +
+      a.intro +
+      "</h1>" +
       '<div class="sub-text">' +
       "To find out how long it takes " +
-      ATHLETE +
+      a.name +
       " to earn your wages, <br><strong>enter your annual salary here:</strong>" +
       "<br>" +
       '<form id="salary-form">' +
@@ -91,61 +78,51 @@
       "</div>";
 
     document.getElementById("salary-form").addEventListener("submit", onSubmit);
-    document.getElementById("salary-input").focus();
+    var input = document.getElementById("salary-input");
+    if (input) input.focus();
   }
 
   function showResults(salary) {
-    var fraction = salary / ANNUAL;
-    var so = formatStat(STATS_2008.strikeouts * fraction);
-    var g = formatStat(STATS_2008.games * fraction);
-    var w = formatStat(STATS_2008.wins * fraction);
-    var ip = formatStat(STATS_2008.innings * fraction);
-
-    var years;
-    if (salary === 0) {
-      years = "∞";
-    } else {
-      years = String(Math.round(ANNUAL / salary));
+    var a = findAthlete(currentId);
+    var fraction = salary / a.annual;
+    var rows = "";
+    var stats = a.stats || [];
+    for (var i = 0; i < stats.length; i += 2) {
+      rows += "<tr valign='top'>";
+      for (var j = i; j < i + 2 && j < stats.length; j++) {
+        rows +=
+          "<td width='150'><span class='result'>" +
+          formatStat(stats[j].season * fraction) +
+          "</span> " +
+          stats[j].label +
+          "</td>";
+      }
+      rows += "</tr>";
     }
 
-    var yearLine =
+    var yearsLine =
       salary === 0
         ? "Enter a salary greater than zero to compare how many years you would need to match " +
-          ATHLETE +
-          "'s annual salary."
+          possessive(a.name) +
+          " annual salary."
         : "You will need to work " +
-          years +
+          formatYears(a.annual / salary) +
           " years in order to make " +
-          ATHLETE +
-          "'s annual salary.";
+          possessive(a.name) +
+          " annual salary.";
 
     panel.innerHTML =
       "<h1><strong>" +
-      ATHLETE +
-      " will make " +
+      a.name +
+      (a.name === "CC Sabathia" ? " will make " : " makes ") +
       formatMoney(salary) +
       " after the following...</strong></h1>" +
       '<div class="sub-text">' +
       '<table cellpadding="0" cellspacing="0">' +
-      '<tr valign="top">' +
-      '<td width="150"><span class="result">' +
-      so +
-      "</span> Strikeouts</td>" +
-      '<td width="150"><span class="result">' +
-      g +
-      "</span> Games </td>" +
-      "</tr>" +
-      '<tr valign="top">' +
-      '<td width="150"><span class="result">' +
-      w +
-      "</span> Wins</td>" +
-      '<td width="150"><span class="result">' +
-      ip +
-      "</span> Innings Pitched </td>" +
-      "</tr>" +
+      rows +
       "</table>" +
       '<div class="year">' +
-      yearLine +
+      yearsLine +
       "</div>" +
       '<div class="try-again"><a href="#" id="again">Enter another salary</a></div>' +
       "</div>";
@@ -158,8 +135,7 @@
 
   function onSubmit(e) {
     e.preventDefault();
-    var input = document.getElementById("salary-input");
-    var parsed = parseSalary(input.value);
+    var parsed = parseSalary(document.getElementById("salary-input").value);
     if (!parsed.ok) {
       showIntro(parsed.reason);
       return;
@@ -167,30 +143,68 @@
     showResults(parsed.value);
   }
 
-  function buildCarousel() {
-    var html = "";
-    for (var i = 0; i < THUMBS.length; i++) {
-      var t = THUMBS[i];
-      html +=
-        '<span class="thumb">' +
-        '<a href="#" title="Other athletes coming in a later version">' +
-        '<img src="' +
-        t.img +
-        '" width="80" height="80" alt="' +
-        t.name +
-        '">' +
-        "<p>" +
-        t.name +
-        "</p>" +
-        "</a></span>";
-    }
-    thumbStrip.innerHTML = html;
+  function setAthlete(id) {
+    currentId = id;
+    var a = findAthlete(id);
+    photo.src = a.photo;
+    photo.alt = a.name;
+    photo.onerror = function () {
+      // If a remote ESPN photo fails, keep layout stable
+      photo.src = "images/player_cc.png";
+    };
+    highlightThumb();
+    showIntro();
+  }
 
-    thumbStrip.addEventListener("click", function (e) {
-      var link = e.target.closest("a");
-      if (link) e.preventDefault();
+  function highlightThumb() {
+    var links = strip.querySelectorAll("a[data-id]");
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute("data-id") === currentId) {
+        links[i].classList.add("is-active");
+      } else {
+        links[i].classList.remove("is-active");
+      }
+    }
+  }
+
+  function buildCarousel() {
+    // Carousel shows ESPN's athlete strip (everyone except the current hero set is fine to include all)
+    var html = "";
+    for (var i = 0; i < athletes.length; i++) {
+      var a = athletes[i];
+      if (a.id === "3708887") continue; // Sabathia is the default hero; still selectable via... include him too for parity? ESPN strip doesn't include current? Looking at ESPN - Sabathia not in the 62 strip. Keep as ESPN: exclude Sabathia from strip.
+      html +=
+        '<a class="thumb" href="#" data-id="' +
+        a.id +
+        '" title="' +
+        a.name +
+        '">' +
+        '<img src="' +
+        a.thumb +
+        '" width="80" height="80" alt="' +
+        a.name +
+        '" loading="lazy">' +
+        "<p>" +
+        a.name +
+        "</p>" +
+        "</a>";
+    }
+    strip.innerHTML = html;
+
+    strip.addEventListener("click", function (e) {
+      var link = e.target.closest("a[data-id]");
+      if (!link) return;
+      e.preventDefault();
+      setAthlete(link.getAttribute("data-id"));
     });
   }
+
+  document.getElementById("scroll-left").addEventListener("click", function () {
+    viewport.scrollBy({ left: -320, behavior: "smooth" });
+  });
+  document.getElementById("scroll-right").addEventListener("click", function () {
+    viewport.scrollBy({ left: 320, behavior: "smooth" });
+  });
 
   document.getElementById("send-friend").addEventListener("click", function (e) {
     e.preventDefault();
@@ -200,5 +214,5 @@
   });
 
   buildCarousel();
-  showIntro();
+  setAthlete(currentId);
 })();

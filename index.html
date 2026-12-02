@@ -7,9 +7,9 @@
 </head>
 <body>
   <!--
-    Classroom recreation inspired by ESPN's Salary Crunch (CC Sabathia example).
-    Layout/behavior matched from the live page + salary_v5.css.
-    Original placeholder graphics only — no ESPN brand assets.
+    Classroom recreation inspired by ESPN's Salary Crunch.
+    Athlete list / photos / salary math matched from the live ESPN page.
+    Not affiliated with ESPN.
   -->
 
   <div class="links-rt">
@@ -18,27 +18,21 @@
   </div>
 
   <div class="player-cont">
-    <img src="images/player_cc.jpg" width="259" height="332" alt="CC Sabathia" />
+    <img id="player-photo" src="images/player_cc.png" width="259" height="332" alt="CC Sabathia" />
   </div>
 
   <div class="text-cont">
-    <div class="text-pos" id="panel">
-      <!-- filled by script: intro form OR results -->
-    </div>
+    <div class="text-pos" id="panel"></div>
   </div>
 
   <div class="clear"></div>
 
-  <div class="carosel-cont" id="carousel">
-    <ul>
-      <li class="arrow-lt"><span class="arrow-btn">&lt;</span></li>
-      <li>
-        <div class="thumb-strip" id="thumb-strip">
-          <!-- thumbs injected by script for visual fidelity -->
-        </div>
-      </li>
-      <li class="arrow-rt"><span class="arrow-btn">&gt;</span></li>
-    </ul>
+  <div class="carosel-cont">
+    <button type="button" class="arrow-btn" id="scroll-left" aria-label="Previous athletes">&lt;</button>
+    <div class="thumb-viewport" id="thumb-viewport">
+      <div class="thumb-strip" id="thumb-strip"></div>
+    </div>
+    <button type="button" class="arrow-btn" id="scroll-right" aria-label="Next athletes">&gt;</button>
   </div>
 
   <div class="clear"></div>
@@ -50,6 +44,7 @@
     </p>
   </div>
 
+  <script src="athletes.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

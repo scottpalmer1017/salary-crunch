@@ -1,7 +1,6 @@
 /*
   Salary Crunch — Version 1
   Closely mirrors ESPN's salary_v5.css layout & era (ca. 2008–2010).
-  Recreated styles — not a copy of ESPN source files.
 */
 
 body {
@@ -195,58 +194,51 @@ img {
   float: left;
   margin-top: 8px;
   background: #c8c8c8;
-  padding: 4px 0 6px;
+  padding: 6px 4px;
   width: 520px;
-}
-
-.carosel-cont ul {
-  list-style-type: none;
-  margin: 0;
-  padding: 0;
-}
-
-.carosel-cont ul li {
-  list-style-type: none;
-  margin: 0 2px;
-  padding: 4px 0 0;
-  float: left;
-}
-
-.carosel-cont ul li.arrow-lt,
-.carosel-cont ul li.arrow-rt {
-  width: 23px;
-  margin: 0;
-  padding: 28px 0 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  box-sizing: border-box;
 }
 
 .arrow-btn {
-  display: block;
-  width: 18px;
+  flex: 0 0 22px;
+  width: 22px;
   height: 22px;
+  margin-top: 28px;
   background: #bd6318;
   color: #3b1a00;
   font-weight: bold;
   font-size: 12px;
   text-align: center;
-  line-height: 22px;
+  line-height: 20px;
   border: 1px solid #313131;
-  cursor: default;
+  cursor: pointer;
+}
+
+.thumb-viewport {
+  flex: 1;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
 }
 
 .thumb-strip {
-  width: 432px;
-  height: 80px;
-  overflow: hidden;
-  white-space: nowrap;
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
 }
 
 .thumb {
-  display: inline-block;
-  vertical-align: top;
+  display: block;
   margin: 0 3px 0 2px;
   padding: 4px 0 0;
   text-align: center;
   width: 81px;
+  text-decoration: none;
+  color: #000;
+  flex: 0 0 81px;
 }
 
 .thumb img {
@@ -269,15 +261,13 @@ img {
   white-space: normal;
 }
 
-.thumb a {
-  text-decoration: none;
-  color: #000;
-  cursor: default;
+.thumb.is-active {
+  outline: 2px solid #bd6318;
+  outline-offset: 1px;
+  background: rgba(189, 99, 24, 0.15);
 }
 
 .columnist-cont {
-  position: relative;
-  left: 0;
   clear: both;
   width: 520px;
   font-size: 11px;
