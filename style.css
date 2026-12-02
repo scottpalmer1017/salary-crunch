@@ -4,10 +4,8 @@
 */
 
 body {
-  background: #444446;
-  background-image:
-    linear-gradient(90deg, #2e2e30 0, #2e2e30 240px, transparent 240px),
-    linear-gradient(#444446, #3a3a3c);
+  /* Matched to ESPN salary_v5.css — original Salary Crunch stage graphic */
+  background: #444446 url("images/salaryBg2.jpg") no-repeat top left;
   color: #fff;
   font-family: Verdana, Arial, Helvetica, sans-serif;
   font-size: x-small;
@@ -139,8 +137,7 @@ img {
   border: 1px solid #313131;
   width: 120px;
   height: 22px;
-  background: #bd6318;
-  background-image: linear-gradient(#e08a3a, #bd6318 40%, #8f4510);
+  background: #bd6318 url("images/btn_grad.jpg") repeat-x top left;
   text-align: center;
   color: #3b1a00;
   font-size: 11px;
@@ -203,18 +200,26 @@ img {
 }
 
 .arrow-btn {
-  flex: 0 0 22px;
-  width: 22px;
-  height: 22px;
-  margin-top: 28px;
-  background: #bd6318;
-  color: #3b1a00;
-  font-weight: bold;
-  font-size: 12px;
-  text-align: center;
-  line-height: 20px;
-  border: 1px solid #313131;
+  flex: 0 0 23px;
+  width: 23px;
+  height: 90px;
+  margin-top: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center top;
+  color: transparent;
+  font-size: 0;
   cursor: pointer;
+}
+
+#scroll-left {
+  background-image: url("images/btn_orange_lt.gif");
+}
+
+#scroll-right {
+  background-image: url("images/btn_orange_rt.gif");
 }
 
 .thumb-viewport {
