@@ -189,14 +189,19 @@ img {
 .carosel-cont {
   color: black;
   float: left;
-  margin-top: 8px;
-  background: #c8c8c8;
-  padding: 6px 4px;
-  width: 520px;
-  display: flex;
-  align-items: flex-start;
-  gap: 4px;
+  margin-top: 10px;
+  width: 478px;
   box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 8px 12px;
+  /* Match ESPN stage panel: soft gray/tan tray with rounded corners */
+  background: linear-gradient(180deg, #d8d4cc 0%, #c4beb4 100%);
+  border: 1px solid #9a948a;
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  overflow: hidden;
 }
 
 .arrow-btn {
@@ -208,7 +213,7 @@ img {
   border: 0;
   background-color: transparent;
   background-repeat: no-repeat;
-  background-position: center top;
+  background-position: center center;
   color: transparent;
   font-size: 0;
   cursor: pointer;
@@ -224,40 +229,53 @@ img {
 
 .thumb-viewport {
   flex: 1;
+  min-width: 0;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-behavior: smooth;
+  /* Keep thumbs clipped inside the rounded tray */
+  border-radius: 8px;
+  scrollbar-width: none;
+}
+
+.thumb-viewport::-webkit-scrollbar {
+  display: none;
 }
 
 .thumb-strip {
   display: flex;
   flex-wrap: nowrap;
   width: max-content;
+  padding: 2px 0;
 }
 
 .thumb {
   display: block;
-  margin: 0 3px 0 2px;
-  padding: 4px 0 0;
+  margin: 0 3px;
+  padding: 2px 0 0;
   text-align: center;
   width: 81px;
   text-decoration: none;
   color: #000;
   flex: 0 0 81px;
+  box-sizing: border-box;
 }
 
 .thumb img {
   width: 80px;
   height: 80px;
   display: block;
+  margin: 0 auto;
   background: #999;
   object-fit: cover;
   object-position: center top;
+  border: 1px solid #8a847a;
+  border-radius: 2px;
 }
 
 .thumb p {
   margin: 0;
-  padding: 2px 0 0;
+  padding: 3px 1px 0;
   font-size: 10px;
   line-height: 12px;
   text-align: center;
@@ -267,14 +285,17 @@ img {
 }
 
 .thumb.is-active {
-  outline: 2px solid #bd6318;
-  outline-offset: 1px;
-  background: rgba(189, 99, 24, 0.15);
+  background: rgba(189, 99, 24, 0.18);
+  border-radius: 4px;
+}
+
+.thumb.is-active img {
+  border-color: #bd6318;
 }
 
 .columnist-cont {
   clear: both;
-  width: 520px;
+  width: 478px;
   font-size: 11px;
   line-height: 16px;
   color: #bbb;
