@@ -79,8 +79,8 @@ img {
   display: block;
   width: 259px;
   height: 332px;
-  object-fit: contain;
-  object-position: bottom center;
+  object-fit: cover;
+  object-position: center top;
 }
 
 .text-cont {
@@ -254,6 +254,8 @@ img {
   height: 80px;
   display: block;
   background: #999;
+  object-fit: cover;
+  object-position: center top;
 }
 
 .thumb p {

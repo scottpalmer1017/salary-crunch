@@ -22,14 +22,14 @@
   };
 
   var THUMBS = [
-    { name: "Albert Pujols", img: "images/thumb_pujols.png" },
-    { name: "Tom Brady", img: "images/thumb_brady.png" },
-    { name: "Derek Jeter", img: "images/thumb_jeter.png" },
-    { name: "LeBron James", img: "images/thumb_lebron.png" },
-    { name: "Dwyane Wade", img: "images/thumb_wade.png" },
-    { name: "Peyton Manning", img: "images/thumb_manning.png" },
-    { name: "Kevin Durant", img: "images/thumb_durant.png" },
-    { name: "Mariano Rivera", img: "images/thumb_rivera.png" }
+    { name: "Albert Pujols", img: "images/thumb_pujols.jpg" },
+    { name: "Tom Brady", img: "images/thumb_brady.jpg" },
+    { name: "Derek Jeter", img: "images/thumb_jeter.jpg" },
+    { name: "LeBron James", img: "images/thumb_lebron.jpg" },
+    { name: "Dwyane Wade", img: "images/thumb_wade.jpg" },
+    { name: "Peyton Manning", img: "images/thumb_manning.jpg" },
+    { name: "Kevin Durant", img: "images/thumb_durant.jpg" },
+    { name: "Mariano Rivera", img: "images/thumb_rivera.jpg" }
   ];
 
   var panel = document.getElementById("panel");
