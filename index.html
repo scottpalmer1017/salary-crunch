@@ -2,46 +2,81 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Salary Crunch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <!--
     Classroom recreation inspired by ESPN's Salary Crunch.
-    Athlete list / photos / salary math matched from the live ESPN page.
+    Modernized for AP Computer Science Principles iteration.
     Not affiliated with ESPN.
   -->
 
-  <div class="links-rt">
-    <a href="#" id="send-friend">Send to a friend</a> |
-    <a href="#" id="close-window">Close window</a>&nbsp;
-  </div>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <p class="brand-mark">Salary Crunch</p>
+        <p class="brand-sub">AP CSP classroom demo</p>
+      </div>
+      <div class="top-actions">
+        <div class="mode-toggle" role="group" aria-label="Comparison mode">
+          <button type="button" class="mode-btn is-active" id="mode-single" data-mode="single">One athlete</button>
+          <button type="button" class="mode-btn" id="mode-compare" data-mode="compare">Compare two</button>
+        </div>
+        <a href="#" id="send-friend" class="ghost-link">Share</a>
+      </div>
+    </header>
 
-  <div class="player-cont">
-    <img id="player-photo" src="images/player_cc.png" width="259" height="332" alt="CC Sabathia" />
-  </div>
+    <main class="stage">
+      <section class="hero-panel" aria-live="polite">
+        <div class="photo-stack" id="photo-stack">
+          <figure class="athlete-photo primary">
+            <img id="player-photo" src="" alt="" />
+            <figcaption id="player-caption"></figcaption>
+          </figure>
+          <figure class="athlete-photo secondary is-hidden" id="photo-b-wrap">
+            <img id="player-photo-b" src="" alt="" />
+            <figcaption id="player-caption-b"></figcaption>
+          </figure>
+        </div>
 
-  <div class="text-cont">
-    <div class="text-pos" id="panel"></div>
-  </div>
+        <div class="text-cont">
+          <div class="text-pos" id="panel"></div>
+        </div>
+      </section>
 
-  <div class="clear"></div>
+      <section class="picker" aria-label="Athlete picker">
+        <div class="picker-toolbar">
+          <label class="search-wrap">
+            <span class="visually-hidden">Search athletes</span>
+            <input type="search" id="athlete-search" placeholder="Search athletes…" autocomplete="off" />
+          </label>
+          <p class="picker-hint" id="picker-hint">Pick an athlete</p>
+        </div>
 
-  <div class="carosel-cont">
-    <button type="button" class="arrow-btn" id="scroll-left" aria-label="Previous athletes">&lt;</button>
-    <div class="thumb-viewport" id="thumb-viewport">
-      <div class="thumb-strip" id="thumb-strip"></div>
-    </div>
-    <button type="button" class="arrow-btn" id="scroll-right" aria-label="Next athletes">&gt;</button>
-  </div>
+        <div class="carosel-cont">
+          <div class="thumb-viewport" id="thumb-viewport">
+            <div class="thumb-strip" id="thumb-strip"></div>
+          </div>
+        </div>
 
-  <div class="clear"></div>
+        <label class="scrubber">
+          <span class="visually-hidden">Browse athletes</span>
+          <input type="range" id="athlete-slider" min="0" max="0" value="0" step="1" />
+        </label>
+      </section>
+    </main>
 
-  <div class="columnist-cont">
-    <p>
-      Classroom demo &middot; Recreated for AP Computer Science Principles<br />
-      Not affiliated with ESPN.
-    </p>
+    <footer class="columnist-cont">
+      <p>
+        Classroom demo · Recreated for AP Computer Science Principles · Not affiliated with ESPN.
+        Hourly wages are converted with 40 hrs/week × 52 weeks.
+      </p>
+    </footer>
   </div>
 
   <script src="athletes.js"></script>
