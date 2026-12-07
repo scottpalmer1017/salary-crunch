@@ -1,15 +1,13 @@
-Athlete photos for this classroom demo:
+Athlete photos are freely licensed Wikimedia Commons images (not ESPN assets).
 
-Most headshots load from ESPN's public CDN athlete headshot URLs
-(https://a.espncdn.com/i/headshots/...), the same pattern used by many
-sports sites for player images.
-
-Wikimedia Commons images (freely licensed) are used where ESPN headshots
-were unavailable:
-
-Cristiano Ronaldo — "Cristiano Ronaldo 2018.jpg" — see Commons file page
-Erling Haaland — "Erling Haaland 2023 (cropped).jpg" — see Commons file page
+CC Sabathia — "CC Sabathia on April 16, 2009 (1).jpg" — CC BY 2.0 — chris.ptacek / Flickr
+Albert Pujols — "Albert Pujols.jpg" — CC BY-SA 2.0
+Tom Brady — "Tom Brady 2019.jpg" — CC BY-SA 2.0
+Dwyane Wade — "Wade2.jpg" — Public domain
+Peyton Manning — "Peyton Manning.jpg" — see Commons file page
+Kevin Durant — "Kevin Durant.jpg" — see Commons file page
+LeBron James — "LeBron James.jpg" — see Commons file page
+Derek Jeter — "Derek Jeter 2004.jpg" — see Commons file page
+Mariano Rivera — "Mariano Rivera July 2011.jpg" — see Commons file page
 
 Source: https://commons.wikimedia.org/
-
-Not affiliated with ESPN. Classroom demo only.
